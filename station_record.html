@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Радио Рекорд — слушать онлайн бесплатно | РадиоВолна</title>
+<meta name="description" content="Радио Рекорд онлайн: первая танцевальная радиостанция России. Прямой эфир из Санкт-Петербурга, Dance/EDM и поп-хиты. Слушайте бесплатно без регистрации.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0716; --bg2:#170c26; --card:#1d1230; --card2:#251741;
+  --line:rgba(255,255,255,.09); --txt:#f4f0ff; --dim:#b7a9d9;
+  --pink:#ff2d75; --amber:#ffb84d; --cyan:#22d3ee; --lime:#a3e635; --ok:#4ade80;
+  --r:18px; --shadow:0 14px 40px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 "Manrope","PT Sans",Arial,sans-serif;overflow-x:hidden;padding-bottom:92px}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:"Unbounded","Manrope",Arial,sans-serif;line-height:1.15}
+.grad{background:linear-gradient(92deg,var(--pink) 0%,var(--amber) 55%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== nav ===== */
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(12,7,22,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Unbounded",Arial,sans-serif;font-weight:800;font-size:19px;text-decoration:none}
+.logo .dot{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--pink),var(--amber));display:grid;place-items:center}
+.logo svg{width:19px;height:19px}
+nav.links{display:flex;gap:22px;margin-left:auto}
+nav.links a{text-decoration:none;color:var(--dim);font-weight:600;font-size:14.5px;transition:.2s}
+nav.links a:hover{color:var(--txt)}
+nav.links a.active{color:var(--pink)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:38px;color:var(--txt);cursor:pointer}
+.burger svg{width:20px;height:20px;display:block;margin:auto}
+#mobmenu{display:none;flex-direction:column;padding:6px 20px 16px;gap:12px}
+#mobmenu a{text-decoration:none;color:var(--dim);font-weight:600}
+#mobmenu.open{display:flex}
+
+/* ===== hero ===== */
+.hero{position:relative;padding:130px 0 60px;overflow:hidden}
+.glow1,.glow2,.glow3{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;pointer-events:none}
+.glow1{width:440px;height:440px;background:#ff2d75;top:-140px;left:-120px;animation:drift 14s ease-in-out infinite alternate}
+.glow2{width:420px;height:420px;background:#22d3ee;top:-60px;right:-110px;animation:drift 17s ease-in-out infinite alternate-reverse}
+.glow3{width:320px;height:320px;background:#ffb84d;bottom:-160px;left:40%;opacity:.3;animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.12)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:44px;align-items:center}
+.crumb{color:var(--dim);font-size:13.5px;margin-bottom:16px}
+.crumb a{text-decoration:none;color:var(--dim)}
+.crumb a:hover{color:var(--txt)}
+.crumb .here{color:var(--txt)}
+.live{display:inline-flex;align-items:center;gap:8px;background:rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.4);color:var(--ok);font-weight:800;font-size:12.5px;letter-spacing:.08em;padding:6px 14px;border-radius:999px;text-transform:uppercase}
+.live .pulse{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}50%{box-shadow:0 0 0 7px rgba(74,222,128,0)}}
+.hero h1{font-size:clamp(34px,5.4vw,56px);margin:18px 0 6px}
+.tagline{color:var(--dim);font-size:17px;max-width:560px;margin:10px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:600;color:var(--dim)}
+.chip b{color:var(--txt)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border:none;cursor:pointer;font-family:"Manrope",Arial,sans-serif;font-weight:800;font-size:16px;padding:15px 28px;border-radius:14px;text-decoration:none;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,var(--pink),#ff7a3d);color:#fff;box-shadow:0 10px 30px rgba(255,45,117,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(255,45,117,.5)}
+.btn-ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn svg{width:20px;height:20px}
+/* artwork card */
+.art-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow)}
+.art{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1;background:linear-gradient(135deg,#2a1140,#0e0a1f)}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.eq{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;gap:7px;align-items:flex-end;height:56px}
+.eq i{width:7px;border-radius:4px;background:linear-gradient(180deg,var(--cyan),var(--pink));height:12px}
+.playing .eq i{animation:bounce 1s ease-in-out infinite}
+.playing .eq i:nth-child(2){animation-delay:.12s}.playing .eq i:nth-child(3){animation-delay:.24s}
+.playing .eq i:nth-child(4){animation-delay:.36s}.playing .eq i:nth-child(5){animation-delay:.48s}
+.playing .eq i:nth-child(6){animation-delay:.6s}.playing .eq i:nth-child(7){animation-delay:.72s}
+@keyframes bounce{0%,100%{height:12px}50%{height:52px}}
+.art-label{position:absolute;top:16px;left:16px;background:rgba(12,7,22,.7);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--dim)}
+.art-meta{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--dim)}
+.art-meta b{color:var(--txt)}
+
+/* ===== sections ===== */
+section{padding:64px 0}
+.sec-head{margin-bottom:28px}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px)}
+.sec-head p{color:var(--dim);margin-top:8px;max-width:640px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}.glow1,.glow2,.glow3,.playing .eq i,.live .pulse{animation:none}}
+
+/* ===== ad ===== */
+.ad{background:var(--card);border:1px dashed rgba(255,255,255,.22);border-radius:var(--r);padding:34px 20px;text-align:center;color:var(--dim)}
+.ad .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(34,211,238,.45);border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.ad p{font-size:14.5px;max-width:520px;margin:0 auto}
+
+/* ===== about ===== */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:start}
+.about-text p{color:var(--dim);margin-bottom:14px}
+.about-text b{color:var(--txt)}
+.about-text .src{font-size:12.5px;color:var(--dim);opacity:.75;margin-top:18px}
+.src a{color:var(--cyan);text-decoration:none}
+.src a:hover{text-decoration:underline}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.feat svg{width:26px;height:26px;margin-bottom:8px}
+.feat h3{font-size:15.5px;margin-bottom:4px}
+.feat p{font-size:13.5px;color:var(--dim)}
+.timeline{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.timeline h3{font-size:18px;margin-bottom:16px;font-family:"Unbounded",Arial,sans-serif}
+.tl-item{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl-item:last-child{border-bottom:none}
+.tl-year{font-family:"Unbounded",Arial,sans-serif;font-weight:800;color:var(--amber);min-width:64px;font-size:14.5px}
+.tl-item p{font-size:14px;color:var(--dim)}
+.tl-item p b{color:var(--txt)}
+
+/* ===== how ===== */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.how{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;transition:.25s}
+.how:hover{transform:translateY(-4px);border-color:rgba(255,45,117,.5)}
+.how .num{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-family:"Unbounded",Arial,sans-serif;font-weight:800;font-size:17px;margin-bottom:14px}
+.how:nth-child(1) .num{background:linear-gradient(135deg,var(--pink),#ff7a3d)}
+.how:nth-child(2) .num{background:linear-gradient(135deg,var(--cyan),#4f7cff)}
+.how:nth-child(3) .num{background:linear-gradient(135deg,var(--lime),var(--cyan))}
+.how h3{font-size:16.5px;margin-bottom:6px}
+.how p{font-size:14px;color:var(--dim)}
+
+/* ===== similar ===== */
+.sim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;transition:.25s;text-align:left;font-family:inherit;color:inherit}
+.sim:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 12px 30px rgba(34,211,238,.15)}
+.sim .cover{aspect-ratio:1;border-radius:13px;margin-bottom:12px;position:relative;overflow:hidden}
+.sim .cover svg{position:absolute;inset:0;width:100%;height:100%}
+.sim h3{font-size:15px;margin-bottom:3px}
+.sim p{font-size:12.5px;color:var(--dim)}
+.sim .listen{margin-top:10px;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--cyan)}
+.sim .listen svg{width:14px;height:14px}
+
+/* ===== share / note ===== */
+.note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between}
+.note p{color:var(--dim);font-size:14px;max-width:640px}
+.note p b{color:var(--txt)}
+.share{display:flex;gap:10px}
+.share a{display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:700;text-decoration:none;transition:.2s}
+.share a:hover{border-color:var(--cyan);color:var(--cyan)}
+.share svg{width:16px;height:16px}
+
+/* ===== player bar ===== */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(23,12,38,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:12px 0}
+.player .wrap{display:flex;align-items:center;gap:16px}
+.pbtn{width:48px;height:48px;border-radius:14px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--pink),#ff7a3d);display:grid;place-items:center;color:#fff;flex-shrink:0;transition:.2s}
+.pbtn:hover{transform:scale(1.06);box-shadow:0 8px 24px rgba(255,45,117,.45)}
+.pbtn svg{width:20px;height:20px}
+.pinfo{flex:1;min-width:0}
+.pinfo .name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinfo .status{font-size:12.5px;color:var(--dim);display:flex;align-items:center;gap:7px}
+.pinfo .status .dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex-shrink:0}
+.pinfo .status.on .dot{background:var(--ok);animation:pulse 1.4s ease-in-out infinite}
+.pinfo .status.on{color:var(--ok)}
+.pmini{display:flex;align-items:center;gap:10px}
+.pmini .bar{width:110px;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.pmini .bar i{display:block;height:100%;width:80%;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+.pmini .vol{font-size:12.5px;color:var(--dim)}
+.pmini input[type=range]{width:110px;accent-color:var(--pink)}
+@media (max-width:640px){.pmini .vol,.pmini .bar{display:none}.pmini input[type=range]{width:90px}}
+
+/* ===== footer ===== */
+footer{border-top:1px solid var(--line);padding:40px 0 34px;color:var(--dim);font-size:14px}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot-grid a{text-decoration:none;color:var(--dim)}
+.foot-grid a:hover{color:var(--cyan)}
+.flinks{display:flex;gap:20px;flex-wrap:wrap}
+
+/* ===== responsive ===== */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .art-card{max-width:380px;margin:0 auto}
+  .about-grid{grid-template-columns:1fr}
+  .sim-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  nav.links{display:none}
+  .burger{display:block}
+  .how-grid{grid-template-columns:1fr}
+  .sim-grid{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr}
+  .hero{padding-top:110px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="index.html"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12v2M8 9v6M12 5v14M16 9v6M20 12v2"/></svg></span>РадиоВолна</a>
+      <nav class="links">
+        <a href="index.html">Каталог</a>
+        <a href="#about" class="active">О станции</a>
+        <a href="#how">Как слушать</a>
+        <a href="#similar">Похожие</a>
+        <a href="#ads">Реклама</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div id="mobmenu">
+      <a href="index.html">Каталог</a>
+      <a href="#about">О станции</a>
+      <a href="#how">Как слушать</a>
+      <a href="#similar">Похожие</a>
+      <a href="#ads">Реклама</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="glow1"></div><div class="glow2"></div><div class="glow3"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="crumb"><a href="index.html">РадиоВолна</a> → <a href="index.html#catalog">Каталог</a> → <span class="here" id="crumbName">Радио Рекорд</span></p>
+      <span class="live"><span class="pulse"></span>В эфире круглосуточно</span>
+      <h1><span class="grad" id="heroName">Радио Рекорд</span></h1>
+      <p class="tagline">Первая танцевальная радиостанция России: Dance CHR и EDM из Санкт-Петербурга, мировой хит-парад и живые сеты диджеев — прямо в вашем браузере.</p>
+      <div class="chips">
+        <span class="chip">🗓 С <b>1995 года</b></span>
+        <span class="chip">🌍 <b>180+ городов</b> вещания</span>
+        <span class="chip">🎛 Формат <b>Dance / EDM</b></span>
+        <span class="chip">🎧 Поток <b>AAC 96 kbps</b></span>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-primary" id="play">
+          <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <span id="playLabel">Слушать эфир</span>
+        </button>
+        <a class="btn btn-ghost" href="#about">О станции</a>
+      </div>
+    </div>
+    <div class="art-card">
+      <div class="art" id="art">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="agrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff2d75"/><stop offset=".55" stop-color="#ffb84d"/><stop offset="1" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="300" fill="#1a0f2e"/>
+          <circle cx="150" cy="128" r="86" fill="none" stroke="url(#agrad)" stroke-width="3" opacity=".9"/>
+          <circle cx="150" cy="128" r="62" fill="none" stroke="#22d3ee" stroke-width="1.6" opacity=".55"/>
+          <circle cx="150" cy="128" r="38" fill="none" stroke="#ffb84d" stroke-width="1.6" opacity=".55"/>
+          <circle cx="150" cy="128" r="16" fill="url(#agrad)"/>
+          <path d="M24 260 Q 75 216 150 236 T 300 224" fill="none" stroke="#22d3ee" stroke-width="2.4" opacity=".4"/>
+          <path d="M0 276 Q 90 238 180 262 T 300 252" fill="none" stroke="#ff2d75" stroke-width="2.4" opacity=".4"/>
+          <circle cx="58" cy="64" r="3.5" fill="#ffb84d" opacity=".8"/>
+          <circle cx="246" cy="52" r="2.5" fill="#22d3ee" opacity=".8"/>
+          <circle cx="264" cy="196" r="3" fill="#ff2d75" opacity=".7"/>
+        </svg>
+        <span class="art-label" id="artLabel">Main Channel</span>
+        <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="art-meta">
+        <span>Сейчас звучит: <b>танцевальный мейнстрим</b></span>
+        <span>▁▃▅ <b>96 kbps</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap reveal" id="ad1">
+  <!-- ▼▼ РЕКЛАМНЫЙ БЛОК РСЯ №1 (после плеера) ▼▼ -->
+  <div class="ad">
+    <span class="tag">Реклама</span>
+    <p>Здесь размещается адаптивный баннер РСЯ. Код блока в кабинете: <b>R-A-XXXXXX-Y</b> — вставьте вместо этой заготовки.</p>
+  </div>
+  <!-- ▲▲ КОНЕЦ РЕКЛАМНОГО БЛОКА №1 ▲▲ -->
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>О станции</h2>
+      <p>«Рекорд» — не просто частота в приёмнике, а целый пласт культуры танцевальной музыки в России.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p><b>Радио Рекорд — первая танцевальная радиостанция России.</b> Она вышла в эфир Санкт-Петербурга 22 августа 1995 года и с тех пор ведёт круглосуточное вещание из Северной столицы, а её формат — Dance CHR и EDM: клубные хиты, премьеры треков, ремиксы и сеты диджеев.</p>
+        <p>Сегодня волна звучит <b>более чем в 180 городах России и за рубежом</b>: в Санкт-Петербурге — на 106.3 FM, в Москве — на 89.9 FM. А кроме основного эфира у бренда — свыше сотни собственных онлайн-каналов: от «Супердискотеки 90-х» до Trancemission.</p>
+        <p>За плечами станции — собственные фестивали, ставшие легендами рейв-культуры: «Пиратская станция», «Супердискотека 90-х», Trancemission и «Вспышка». На этой странице вы слушаете <b>официальный прямой эфир</b> основного канала Record.</p>
+        <p class="src">Источники: <a href="https://www.radiorecord.ru/station/record">radiorecord.ru</a>, <a href="https://ru.ruwiki.ru/wiki/Радио_Рекорд">RuWiki</a>, <a href="https://www.metronews.ru/novosti/kyltyra/reviews/30-let-v-efire-pervaya-tancevalnaya-radiostanciya-radio-rekord-otmechaet-yubiley-2181216/">Metro</a>, <a href="https://topradio.me/record">topradio.me</a></p>
+        <div class="features">
+          <div class="feat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ff2d75" stroke-width="2" stroke-linecap="round"><path d="M4 12v2M8 9v6M12 5v14M16 9v6M20 12v2"/></svg>
+            <h3>Dance CHR / EDM</h3><p>Мировые хиты клубной сцены и свежие премьеры в непрерывном темпе.</p>
+          </div>
+          <div class="feat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <h3>24/7 без пауз</h3><p>Эфир не прерывается: утренний прогрев, дневной хит-блок, ночные сеты.</p>
+          </div>
+          <div class="feat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/></svg>
+            <h3>Официальный поток</h3><p>Прямой эфир Record с официального сервера радиостанции.</p>
+          </div>
+          <div class="feat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffb84d" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 9a8 8 0 0116 0M8 13v4M12 11v6M16 13v4"/></svg>
+            <h3>Без регистрации</h3><p>Никаких аккаунтов и подписок: нажали кнопку — и эфир играет.</p>
+          </div>
+        </div>
+      </div>
+      <div class="timeline reveal">
+        <h3>Вехи эфира</h3>
+        <div class="tl-item"><span class="tl-year">1995</span><p>22 августа «Рекорд» выходит в эфир Петербурга на <b>106.3 FM</b>.</p></div>
+        <div class="tl-item"><span class="tl-year">1997</span><p>Станция меняет формат на <b>электронную танцевальную музыку</b> — ради этого даже собирали слушателей у стен эфира.</p></div>
+        <div class="tl-item"><span class="tl-year">2004</span><p>Начало региональной сети: эфир уходит в <b>Самару</b>, затем по всей России; запускается спутниковая трансляция.</p></div>
+        <div class="tl-item"><span class="tl-year">2009</span><p>Появляются первые <b>тематические онлайн-каналы</b> — сейчас их более сотни.</p></div>
+        <div class="tl-item"><span class="tl-year">2024</span><p>«Рекорд» возвращается в Москву на <b>89.9 FM</b> после девятилетнего перерыва.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Как слушать</h2>
+      <p>Эфир работает везде, где есть интернет — ничего устанавливать не нужно.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how reveal">
+        <span class="num">1</span>
+        <h3>В браузере</h3>
+        <p>Нажмите «Слушать эфир» на этой странице — плеер внизу экрана покажет статус подключения и громкость. Работает на любом компьютере.</p>
+      </div>
+      <div class="how reveal">
+        <span class="num">2</span>
+        <h3>На телефоне</h3>
+        <p>Откройте страницу в мобильном браузере и добавьте её на главный экран — получится как приложение, только без лишних мегабайт.</p>
+      </div>
+      <div class="how reveal">
+        <span class="num">3</span>
+        <h3>В колонке и машине</h3>
+        <p>Колонки с поддержкой стриминга и магнитолы с интернет-радио принимают поток напрямую — адрес эфира можно взять из плеера.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="similar" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Похожие станции</h2>
+      <p>Кликните по карточке — эфир этой страницы переключится на выбранный канал.</p>
+    </div>
+    <div class="sim-grid" id="simGrid"></div>
+  </div>
+</section>
+
+<div class="wrap reveal" id="ads" style="padding-bottom:64px">
+  <!-- ▼▼ РЕКЛАМНЫЙ БЛОК РСЯ №2 (середина страницы) ▼▼ -->
+  <div class="ad">
+    <span class="tag">Реклама</span>
+    <p>Второе доходное место: блок между «Похожими станциями» и подвалом докручивают почти все читатели.</p>
+  </div>
+  <!-- ▲▲ КОНЕЦ РЕКЛАМНОГО БЛОКА №2 ▲▲ -->
+</div>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="note reveal">
+      <p><b>Юридическая честность:</b> сайт не хранит и не пересобирает музыку — плеер воспроизводит официальный эфир радиостанции, как любой интернет-приёмник. Ссылка ведёт на поток Record, права на контент принадлежат правообладателям.</p>
+      <div class="share">
+        <a id="shareVk" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 7.2h3.1l2 5 2-5h3.1l-3.6 8.1c-.5 1.1-1.2 1.6-2.2 1.6H6.6v-2.1c.6 0 1-.1 1.3-.4l.4-.7zM14.3 7.2h3v8.2c0 1-.7 1.6-1.8 1.6h-1.2v-2c.7 0 1-.3 1-.9V7.2zM14.3 5.6h3v1.6h-3z"/></svg>ВКонтакте</a>
+        <a id="shareTg" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6L2.9 12.1c-.9.4-.9 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3-14.6c.3-1.4-.5-2-1.9-1.7zM8.5 14.4l9.5-6-7.4 6.8-.3 3.3z"/></svg>Telegram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap reveal" style="padding-bottom:40px">
+  <!-- ▼▼ РЕКЛАМНЫЙ БЛОК РСЯ №3 (перед футером) ▼▼ -->
+  <div class="ad">
+    <span class="tag">Реклама</span>
+    <p>Третий блок перед подвалом — финальная точка прокрутки страницы. Формат: адаптивный баннер или лента.</p>
+  </div>
+  <!-- ▲▲ КОНЕЦ РЕКЛАМНОГО БЛОКА №3 ▲▲ -->
+</div>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:8px"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12v2M8 9v6M12 5v14M16 9v6M20 12v2"/></svg></span>РадиоВолна</div>
+      <p>Онлайн-каталог радиостанций. Эфиры принадлежат их вещателям.</p>
+    </div>
+    <div class="flinks">
+      <a href="index.html">Каталог станций</a>
+      <a href="#about">О станции</a>
+      <a href="#ads">Рекламодателям</a>
+    </div>
+  </div>
+</footer>
+
+<div class="player">
+  <div class="wrap">
+    <button class="pbtn" id="pbtn" aria-label="Воспроизвести">
+      <svg id="pIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
+    <div class="pinfo">
+      <div class="name" id="pName">Радио Рекорд — Main Channel</div>
+      <div class="status" id="pStatus"><span class="dot"></span><span id="pStatusText">Нажмите «Слушать эфир»</span></div>
+    </div>
+    <div class="pmini">
+      <span class="vol">🔊</span>
+      <input type="range" id="vol" min="0" max="100" value="80" aria-label="Громкость">
+      <span class="bar"><i></i></span>
+    </div>
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* ================= Станция — логика ================= */
+const STREAMS = {
+  record:  {id:'record',  name:'Радио Рекорд',        label:'Main Channel',       url:'https://radiorecord.hostingradio.ru/rr_main96.aacp',      grad:['#ff2d75','#ffb84d']},
+  dance:   {id:'dance',   name:'Record Dance Radio',  label:'Dance Radio',        url:'https://radiorecord.hostingradio.ru/sdr96.aacp',          grad:['#22d3ee','#4f7cff']},
+  chill:   {id:'chill',   name:'Record Chill-Out',    label:'Chill-Out',          url:'https://radiorecord.hostingradio.ru/chil96.aacp',         grad:['#a3e635','#22d3ee']},
+  gold:    {id:'gold',    name:'Record Русский хит',  label:'Русский хит',        url:'https://radiorecord.hostingradio.ru/russian-gold96.aacp', grad:['#ffb84d','#ff6b6b']},
+  soma:    {id:'soma',    name:'SomaFM Groove Salad', label:'Groove Salad',       url:'https://ice1.somafm.com/groovesalad-128-mp3',             grad:['#c084fc','#ff2d75']}
+};
+let current = STREAMS.record;
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('play');
+const pBtn = document.getElementById('pbtn');
+const pStatus = document.getElementById('pStatus');
+const pStatusText = document.getElementById('pStatusText');
+const art = document.getElementById('art');
+
+function svgPlay(){return '<path d="M8 5.5v13l11-6.5z"/>';}
+function svgPause(){return '<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>';}
+
+function setStatus(text, on){
+  pStatusText.textContent = text;
+  pStatus.classList.toggle('on', !!on);
+}
+
+function renderStation(st){
+  current = st;
+  document.getElementById('heroName').textContent = st.name;
+  document.getElementById('crumbName').textContent = st.name;
+  document.getElementById('artLabel').textContent = st.label;
+  document.getElementById('pName').textContent = st.name + ' — ' + st.label;
+}
+
+function togglePlay(){
+  if (!audio.paused && !audio.ended){
+    audio.pause();
+    return;
+  }
+  audio.src = current.url;
+  setStatus('Подключаюсь…', false);
+  audio.play().then(() => {
+    setStatus('● В эфире', true);
+  }).catch(() => {
+    setStatus('Не удалось подключиться — проверьте интернет', false);
+  });
+}
+
+function paint(state){
+  const icon = state ? svgPause() : svgPlay();
+  document.getElementById('playIcon').innerHTML = icon;
+  document.getElementById('pIcon').innerHTML = icon;
+  document.getElementById('playLabel').textContent = state ? 'Пауза' : (current.id === 'record' ? 'Слушать эфир' : 'Слушать ' + current.label);
+  art.classList.toggle('playing', !!state);
+}
+
+playBtn.addEventListener('click', togglePlay);
+pBtn.addEventListener('click', togglePlay);
+audio.addEventListener('playing', () => { setStatus('● В эфире', true); paint(true); });
+audio.addEventListener('pause', () => { if (!audio.ended){ setStatus('Пауза', false); paint(false); } });
+audio.addEventListener('waiting', () => setStatus('Буферизация…', false));
+audio.addEventListener('error', () => { if (audio.src){ setStatus('Поток недоступен — проверьте интернет', false); paint(false); } });
+audio.addEventListener('stalled', () => setStatus('Буферизация…', false));
+
+document.getElementById('vol').addEventListener('input', e => { audio.volume = e.target.value / 100; });
+audio.volume = .8;
+
+/* Похожие станции */
+const SIMS = [STREAMS.dance, STREAMS.chill, STREAMS.gold, STREAMS.soma];
+const SIM_DESC = {
+  dance: 'Чистый танцевальный подкаст без разговоров',
+  chill: 'Лаунж и эмбиент для спокойного вечера',
+  gold: 'Русские хиты 90-х и 2000-х',
+  soma: 'Американский канал тихого грува'
+};
+const grid = document.getElementById('simGrid');
+SIMS.forEach((st, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'sim reveal';
+  const [c1, c2] = st.grad;
+  btn.innerHTML =
+    '<span class="cover"><svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<defs><linearGradient id="sg' + i + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs>' +
+    '<rect width="160" height="160" fill="#181030"/>' +
+    '<circle cx="80" cy="80" r="44" fill="none" stroke="url(#sg' + i + ')" stroke-width="3"/>' +
+    '<circle cx="80" cy="80" r="10" fill="url(#sg' + i + ')"/>' +
+    '<path d="M12 120 Q 50 96 84 114 T 152 106" fill="none" stroke="' + c2 + '" stroke-width="2" opacity=".55"/>' +
+    '</svg></span>' +
+    '<h3></h3><p></p>' +
+    '<span class="listen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Включить канал</span>';
+  btn.querySelector('h3').textContent = st.name;
+  btn.querySelector('p').textContent = SIM_DESC[st.id];
+  btn.addEventListener('click', () => {
+    renderStation(st);
+    if (!audio.paused){ audio.pause(); }
+    audio.src = st.url;
+    setStatus('Подключаюсь…', false);
+    audio.play().then(() => setStatus('● В эфире', true)).catch(() => setStatus('Поток недоступен — проверьте интернет', false));
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+  grid.appendChild(btn);
+});
+
+/* Поделиться */
+const PAGE_URL = 'https://radiowave.example/radio-record';
+const PAGE_TITLE = 'Радио Рекорд — слушать онлайн на РадиоВолне';
+document.getElementById('shareVk').href = 'https://vk.com/share.php?url=' + encodeURIComponent(PAGE_URL) + '&title=' + encodeURIComponent(PAGE_TITLE);
+document.getElementById('shareTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(PAGE_URL) + '&text=' + encodeURIComponent(PAGE_TITLE);
+
+/* Бургер */
+const burger = document.getElementById('burger');
+const mobmenu = document.getElementById('mobmenu');
+burger.addEventListener('click', () => mobmenu.classList.toggle('open'));
+mobmenu.addEventListener('click', e => { if (e.target.tagName === 'A') mobmenu.classList.remove('open'); });
+
+/* Выплывание блоков */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
