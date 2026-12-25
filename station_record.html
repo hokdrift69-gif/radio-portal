@@ -187,6 +187,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 34px;color:var(--dim);fon
   .hero{padding-top:110px}
 }
 </style>
+
 <!-- Yandex Autoplacement 20743417 -->
 <script src="https://yandex.ru/ads/system/context.js" async></script>
 <script data-page-id="20743417" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
@@ -269,10 +270,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 34px;color:var(--dim);fon
 </section>
 
 <div class="wrap reveal" id="ad1">
-  <!-- ▼▼ РЕКЛАМНЫЙ БЛОК РСЯ №1 (после плеера) ▼▼ -->
+  <!-- ▼▼ РЕКЛАМНЫЙ БЛОК РСЯ №1 (после плеера) ▼▼
+       В <head> подключён Yandex Autoplacement (ID 20743417) — объявления
+       расставляются автоматически. Заготовки ниже можно удалить после
+       включения автоплейсмента или заменить ручными блоками РСЯ. -->
   <div class="ad">
     <span class="tag">Реклама</span>
-    <p>Здесь размещается адаптивный баннер РСЯ. Код блока в кабинете: <b>R-A-XXXXXX-Y</b> — вставьте вместо этой заготовки.</p>
+    <p>Здесь размещается адаптивный баннер РСЯ. Заготовка видна до включения автоплейсмента или до замены на ручной блок.</p>
   </div>
   <!-- ▲▲ КОНЕЦ РЕКЛАМНОГО БЛОКА №1 ▲▲ -->
 </div>
@@ -538,7 +542,5 @@ const io = new IntersectionObserver(entries => {
 }, {threshold: .12});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
-</body><!-- Yandex Autoplacement 20743417 -->
-<script src="https://yandex.ru/ads/system/context.js" async></script>
-<script data-page-id="20743417" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
+</body>
 </html>
